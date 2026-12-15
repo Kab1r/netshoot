@@ -1,4 +1,4 @@
-FROM debian:testing-slim
+FROM debian:trixie-slim
 
 RUN apt-get update \
  && apt-get install --yes ca-certificates curl gnupg lsb-release \
@@ -37,8 +37,7 @@ RUN apt-get update \
       fzf \
       fd-find \
       du-dust \
- && curl https://sh.rustup.rs -sSf | sh -s -- -y \
- && sh -c ". ~/.cargo/env && cargo install eza" \
+      eza \
  && curl -fsSL https://starship.rs/install.sh | sh -s -- -y \
  && fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher Kab1r/Fisher-Bang-Bang' \
  && apt-get clean autoclean \
